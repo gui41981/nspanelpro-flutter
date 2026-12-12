@@ -478,7 +478,7 @@ class _WeatherProCardState extends State<WeatherProCard>
     };
   }
 
-  String _backgroundUrl(String condition, bool night) {
+  String _backgroundUrl(String condition) {
     final base = c.str('background_url') ?? '/local/nspanel-weather';
 
     // Use a dedicated background only when the current HA condition has
@@ -855,7 +855,7 @@ class _WeatherProCardState extends State<WeatherProCard>
                     attributes: s.attributes,
                   );
             final condition = _conditionLabel(displayState);
-            final background = _backgroundUrl(weatherCondition, night);
+            final background = _backgroundUrl(weatherCondition);
 
             if (_lastBackgroundUrl != background) {
               debugPrint(
