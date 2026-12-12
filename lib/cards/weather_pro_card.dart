@@ -502,10 +502,10 @@ class _WeatherProCardState extends State<WeatherProCard>
     }
   }
 
-  String _backgroundUrl(HaState? s) {
+  String _backgroundUrl(bool night) {
     final base = c.str('background_url') ?? '/local/nspanel-weather';
 
-    final file = _background(s);
+    final file = night ? 'Star.png' : 'Sunny.png';
 
     final url = base.endsWith('/') ? '$base$file' : '$base/$file';
 
@@ -860,13 +860,7 @@ class _WeatherProCardState extends State<WeatherProCard>
               debugPrint('[WEATHER_NIGHT_STATE] $nightLogKey');
               _lastNightLogKey = nightLogKey;
             }
-            final displayCondition = night
-                ? ((weatherCondition == 'sunny' || weatherCondition == 'clear')
-                    ? 'clear-night'
-                    : weatherCondition)
-                : (weatherCondition == 'clear-night'
-                    ? 'sunny'
-                    : weatherCondition);
+            final displayCondition = weatherCondition;
             final displayState = s == null
                 ? null
                 : HaState(
@@ -875,7 +869,7 @@ class _WeatherProCardState extends State<WeatherProCard>
                     attributes: s.attributes,
                   );
             final condition = _conditionLabel(displayState);
-            final background = _backgroundUrl(displayState);
+            final background = _backgroundUrl(night);
 
             if (_lastBackgroundUrl != background) {
               debugPrint(
