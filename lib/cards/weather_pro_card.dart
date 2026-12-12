@@ -478,14 +478,14 @@ class _WeatherProCardState extends State<WeatherProCard>
     };
   }
 
-  String _backgroundUrl(String condition) {
+  String _backgroundUrl(String condition, bool night) {
     final base = c.str('background_url') ?? '/local/nspanel-weather';
 
-    // Use a dedicated background only when the current HA condition has
-    // a matching scene. Otherwise, fall back to the current season.
+    // Weather selects the scene; sun.sun only selects the clear-sky day/night
+    // variant. Unmatched weather conditions use the current seasonal scene.
     final file = switch (condition) {
-      'clear-night' => 'Star.png',
-      'sunny' || 'clear' => 'Sunny.png',
+      'clear-night' || 'sunny' || 'clear' =>
+        night ? 'Star.png' : 'Sunny.png',
       'partlycloudy' || 'cloudy' || 'fog' => 'Cloud.png',
       'rainy' || 'pouring' => 'Rain.png',
       'snowy' => 'Snow.png',
@@ -855,7 +855,7 @@ class _WeatherProCardState extends State<WeatherProCard>
                     attributes: s.attributes,
                   );
             final condition = _conditionLabel(displayState);
-            final background = _backgroundUrl(weatherCondition);
+            final background = _backgroundUrl(weatherCondition, night);
 
             if (_lastBackgroundUrl != background) {
               debugPrint(
