@@ -434,40 +434,6 @@ class _WeatherProCardState extends State<WeatherProCard>
     return value?.toString().toLowerCase() ?? '';
   }
 
-  String _background(HaState? s) {
-    switch (_condition(s)) {
-      case 'clear-night':
-        return 'Star.png';
-
-      case 'sunny':
-      case 'clear':
-        return 'Sunny.png';
-
-      case 'partlycloudy':
-      case 'cloudy':
-      case 'fog':
-      case 'windy':
-      case 'windy-variant':
-        return 'Cloud.png';
-
-      case 'rainy':
-      case 'pouring':
-      case 'hail':
-        return 'Rain.png';
-
-      case 'snowy':
-      case 'snowy-rainy':
-        return 'Snow.png';
-
-      case 'lightning':
-      case 'lightning-rainy':
-        return 'Thunder.png';
-
-      default:
-        return 'Cloud.png';
-    }
-  }
-
   String _weatherImage(String condition) {
     switch (condition) {
       case 'clear-night':
