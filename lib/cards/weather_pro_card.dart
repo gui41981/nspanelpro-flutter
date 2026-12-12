@@ -468,10 +468,17 @@ class _WeatherProCardState extends State<WeatherProCard>
     }
   }
 
-  String _backgroundUrl(bool night) {
+  String _backgroundUrl(String condition, bool night) {
     final base = c.str('background_url') ?? '/local/nspanel-weather';
 
-    final file = night ? 'Star.png' : 'Sunny.png';
+    // Day/night is independent from the weather. Only clear conditions
+    // switch between the sun and star backgrounds; rain, clouds, snow and
+    // storms keep their own weather background at any time of day.
+    final file = switch (condition) {
+      'sunny' || 'clear' || 'clear-night' =>
+        night ? 'Star.png' : 'Sunny.png',
+      _ => _weatherImage(condition),
+    };
 
     final url = base.endsWith('/') ? '$base$file' : '$base/$file';
 
@@ -835,7 +842,7 @@ class _WeatherProCardState extends State<WeatherProCard>
                     attributes: s.attributes,
                   );
             final condition = _conditionLabel(displayState);
-            final background = _backgroundUrl(night);
+            final background = _backgroundUrl(weatherCondition, night);
 
             if (_lastBackgroundUrl != background) {
               debugPrint(
