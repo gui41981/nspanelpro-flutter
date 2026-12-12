@@ -468,16 +468,29 @@ class _WeatherProCardState extends State<WeatherProCard>
     }
   }
 
+  String _seasonalBackground() {
+    // The panel is configured for Puteaux (northern hemisphere).
+    return switch (DateTime.now().month) {
+      3 || 4 || 5 => 'Spring.png',
+      6 || 7 || 8 => 'Summer.png',
+      9 || 10 || 11 => 'Autumn.png',
+      _ => 'Winter.png',
+    };
+  }
+
   String _backgroundUrl(String condition, bool night) {
     final base = c.str('background_url') ?? '/local/nspanel-weather';
 
-    // Day/night is independent from the weather. Only clear conditions
-    // switch between the sun and star backgrounds; rain, clouds, snow and
-    // storms keep their own weather background at any time of day.
+    // Use a dedicated background only when the current HA condition has
+    // a matching scene. Otherwise, fall back to the current season.
     final file = switch (condition) {
-      'sunny' || 'clear' || 'clear-night' =>
-        night ? 'Star.png' : 'Sunny.png',
-      _ => _weatherImage(condition),
+      'clear-night' => 'Star.png',
+      'sunny' || 'clear' => 'Sunny.png',
+      'partlycloudy' || 'cloudy' || 'fog' => 'Cloud.png',
+      'rainy' || 'pouring' => 'Rain.png',
+      'snowy' => 'Snow.png',
+      'lightning' || 'lightning-rainy' => 'Thunder.png',
+      _ => _seasonalBackground(),
     };
 
     final url = base.endsWith('/') ? '$base$file' : '$base/$file';
