@@ -860,10 +860,13 @@ class _WeatherProCardState extends State<WeatherProCard>
               debugPrint('[WEATHER_NIGHT_STATE] $nightLogKey');
               _lastNightLogKey = nightLogKey;
             }
-            final displayCondition = night &&
-                    (weatherCondition == 'sunny' || weatherCondition == 'clear')
-                ? 'clear-night'
-                : weatherCondition;
+            final displayCondition = night
+                ? ((weatherCondition == 'sunny' || weatherCondition == 'clear')
+                    ? 'clear-night'
+                    : weatherCondition)
+                : (weatherCondition == 'clear-night'
+                    ? 'sunny'
+                    : weatherCondition);
             final displayState = s == null
                 ? null
                 : HaState(
