@@ -509,8 +509,19 @@ class _WeatherProCardState extends State<WeatherProCard>
     );
   }
 
-  Widget _weatherIcon(String condition, {double size = 110}) {
-    final asset = _animatedWeatherAssets[condition];
+  Widget _weatherIcon(
+    String condition, {
+    double size = 110,
+    required bool night,
+  }) {
+    // sun.sun is authoritative for clear-sky day/night artwork. HA's weather
+    // condition can lag or still report clear-night after sunrise (or sunny
+    // after sunset), so never let it select the wrong animated sky icon.
+    final isClearSky =
+        condition == 'sunny' || condition == 'clear' || condition == 'clear-night';
+    final asset = isClearSky
+        ? (night ? 'clear-night' : 'sunny')
+        : _animatedWeatherAssets[condition];
     if (asset == null) return _mdiWeatherIcon(condition, size);
 
     return Image.asset(
@@ -1067,7 +1078,7 @@ class _WeatherProCardState extends State<WeatherProCard>
                               ],
                             ),
                           ),
-                          _weatherIcon(displayCondition, size: 110),
+                          _weatherIcon(displayCondition, size: 110, night: night),
                         ],
                       ),
 
